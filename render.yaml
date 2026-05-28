@@ -1,0 +1,12 @@
+services:
+  - type: web
+    name: yt-dlp-api
+    runtime: python
+    plan: free
+    buildCommand: pip install --upgrade pip && pip install -r requirements.txt
+    startCommand: uvicorn main:app --host 0.0.0.0 --port $PORT
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.11.9
+      - key: YTDLP_COOKIES
+        sync: false   # Render ダッシュボードから Netscape 形式の cookies.txt を貼り付け
